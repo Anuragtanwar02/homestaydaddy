@@ -1,0 +1,35 @@
+/* ==========================================================================
+Homestay Daddy — Custom Stylesheet
+========================================================================== */
+
+/* Hide horizontal scrollbars on swipeable filter tabs & destination carousels */
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}
+
+.no-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+
+/* Subtle crimson-and-pine ambient radial lighting */
+.hero-radial-glow {
+background: radial-gradient(
+circle at 80% 25%,
+rgba(225, 29, 36, 0.22) 0%,
+rgba(30, 41, 35, 0) 58%
+);
+}
+
+/* Elevated luxury card depth & hover lift shadow */
+.luxury-card-shadow {
+box-shadow:
+0 10px 30px -12px rgba(19, 26, 22, 0.12),
+0 4px 12px -4px rgba(19, 26, 22, 0.05);
+}
+
+.luxury-card-shadow:hover {
+box-shadow:
+0 24px 48px -16px rgba(19, 26, 22, 0.22),
+0 8px 20px -6px rgba(225, 29, 36, 0.08);
+}
