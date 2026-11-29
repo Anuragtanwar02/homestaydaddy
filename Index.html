@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homestay Daddy — Redefining the Homestay Experience</title>
+
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Tailwind Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            DEFAULT: '#E11D24',
+                            dark: '#B9151B',
+                            soft: '#FDECEC',
+                        },
+                        pine: {
+                            DEFAULT: '#1E2923',
+                            light: '#2D3D34',
+                            dark: '#131A16',
+                        },
+                        sand: {
+                            DEFAULT: '#FAF8F5',
+                            dark: '#EFECE6',
+                        },
+                        charcoal: {
+                            DEFAULT: '#222624',
+                            muted: '#5D6560',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-sand text-charcoal font-sans antialiased selection:bg-brand selection:text-white overflow-x-hidden transition-colors duration-300">
+
+    <!-- Fluid Display Container (Adapts from 320px phones to Ultra-Wide monitors) -->
+    <div id="preview-shell" class="w-full min-h-screen overflow-x-clip transition-all duration-300">
+
+        <!-- Toast Notification Banner -->
+        <div id="toast-banner" class="fixed bottom-20 sm:bottom-24 right-4 sm:right-5 z-[60] hidden items-center gap-3 bg-pine text-white px-4 sm:px-5 py-3 rounded-2xl shadow-2xl border border-white/10 max-w-[calc(100vw-2rem)] sm:max-w-sm transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand shrink-0"></span>
+            <p id="toast-message" class="text-xs sm:text-sm font-medium leading-snug"></p>
+        </div>
+
+        <!-- Floating WhatsApp Quick-Chat Button -->
+        <a href="https://wa.me/918437753264?text=Hi%20Homestay%20Daddy!%20I%27d%20like%20to%20inquire%20about%20stay%20availability." target="_blank" rel="noopener noreferrer" aria-label="Chat with Homestay Daddy on WhatsApp" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#16A34A] to-[#15803D] hover:from-[#15803D] hover:to-[#166534] text-white font-semibold text-xs sm:text-sm min-h-[48px] min-w-[48px] px-3.5 sm:px-5 py-3 sm:py-3.5 rounded-full shadow-[0_12px_28px_-6px_rgba(22,163,74,0.55)] border border-white/25 transition-all duration-200 hover:scale-105 active:scale-95 touch-manipulation group">
+            <i data-lucide="message-circle" class="w-5 h-5 fill-white/15 shrink-0"></i>
+            <span class="hidden sm:inline tracking-wide" id="whatsapp-btn-text">Chat on WhatsApp</span>
+        </a>
+
+        <!-- Sticky Header Navigation -->
+        <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-sand-dark/70 shadow-[0_4px_24px_-8px_rgba(19,26,22,0.08)]">
+            <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16 sm:h-20 gap-3 sm:gap-6">
+                    <!-- Homestay Daddy Vector Logo Lockup -->
+                    <a href="#" onclick="event.preventDefault(); window.location.reload();" class="flex items-center gap-2.5 sm:gap-3 group min-w-0 shrink cursor-pointer" aria-label="Refresh Homestay Daddy Home">
+                        <svg class="w-8 h-9 sm:w-10 sm:h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Red House Outline -->
+                            <path d="M60 12L16 48V116C16 118.209 17.7909 120 20 120H100C102.209 120 104 118.209 104 116V48L60 12Z" stroke="#E11D24" stroke-width="9" stroke-linejoin="round"/>
+                            <!-- 4-Pane Window -->
+                            <rect x="47" y="45" width="11" height="11" fill="#E11D24"/>
+                            <rect x="62" y="45" width="11" height="11" fill="#E11D24"/>
+                            <rect x="47" y="60" width="11" height="11" fill="#E11D24"/>
+                            <rect x="62" y="60" width="11" height="11" fill="#E11D24"/>
+                            <!-- H-Ladder Doorway -->
+                            <path d="M48 118V82" stroke="#E11D24" stroke-width="6.5" stroke-linecap="round"/>
+                            <path d="M72 118V82" stroke="#E11D24" stroke-width="6.5" stroke-linecap="round"/>
+                            <line x1="48" y1="96" x2="72" y2="96" stroke="#E11D24" stroke-width="4.5"/>
+                            <line x1="48" y1="104" x2="72" y2="104" stroke="#E11D24" stroke-width="4.5"/>
+                        </svg>
+                        <div class="flex flex-col min-w-0">
+                            <span class="font-sans font-extrabold tracking-wide text-brand text-sm sm:text-lg leading-none uppercase truncate">
+                                HOMESTAY DADDY
+                            </span>
+                            <span class="h-[2px] w-full bg-brand my-1 sm:my-1.5 rounded-full"></span>
+                            <span class="font-sans font-bold tracking-[0.06em] sm:tracking-[0.11em] text-brand text-[6.5px] sm:text-[9px] leading-none uppercase truncate">
+                                REDEFINING THE HOMESTAY EXPERIENCE
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- Streamlined Desktop Navigation -->
+                    <nav class="desktop-nav-only hidden lg:flex items-center gap-7 xl:gap-8 text-sm font-medium text-charcoal" aria-label="Primary Navigation">
+                        <div class="relative group">
+                            <button type="button" class="inline-flex items-center gap-1.5 py-2 hover:text-brand transition-colors focus:outline-none touch-manipulation">
+                                <span>Destinations</span>
+                                <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180"></i>
+                            </button>
+                            <div class="absolute left-0 top-full pt-2.5 w-60 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                                <div class="bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-sand-dark p-2 space-y-1">
+                                    <a href="#section-kasauli" onclick="filterDestinations('all')" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-sand text-xs font-semibold text-pine hover:text-brand transition-colors">
+                                        <span>Kasauli, HP</span>
+                                        <span class="text-[11px] font-medium text-charcoal-muted bg-sand px-2 py-0.5 rounded-full">2 Stays</span>
+                                    </a>
+                                    <a href="#section-shimla" onclick="filterDestinations('all')" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-sand text-xs font-semibold text-pine hover:text-brand transition-colors">
+                                        <span>Shimla, HP</span>
+                                        <span class="text-[11px] font-medium text-charcoal-muted bg-sand px-2 py-0.5 rounded-full">2 Stays</span>
+                                    </a>
+                                    <a href="#section-goa" onclick="filterDestinations('all')" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-sand text-xs font-semibold text-pine hover:text-brand transition-colors">
+                                        <span>Goa</span>
+                                        <span class="text-[11px] font-medium text-charcoal-muted bg-sand px-2 py-0.5 rounded-full">2 Stays</span>
+                                    </a>
+                                    <a href="#section-mussoorie" onclick="filterDestinations('all')" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-sand text-xs font-semibold text-pine hover:text-brand transition-colors">
+                                        <span>Mussoorie</span>
+                                        <span class="text-[11px] font-medium text-charcoal-muted bg-sand px-2 py-0.5 rounded-full">2 Stays</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="#our-story" class="py-2 hover:text-brand transition-colors">Our Story</a>
+                        <a href="#reviews" class="py-2 hover:text-brand transition-colors">Guest Reviews</a>
+                        <a href="#footer-contact" class="py-2 hover:text-brand transition-colors">Contact</a>
+                    </nav>
+
+                    <!-- Header Actions -->
+                    <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                        <a href="https://www.instagram.com/homestay_daddy/" onclick="openInstagramProfile(event)" target="_blank" rel="noopener noreferrer" aria-label="Homestay Daddy Instagram" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-full bg-sand hover:bg-brand-soft text-pine hover:text-brand border border-sand-dark transition-all hover:scale-105 active:scale-95 touch-manipulation">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#properties" class="inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-brand to-brand-dark hover:from-brand-dark hover:to-brand text-white text-xs sm:text-sm font-semibold min-h-[40px] sm:min-h-[44px] px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full shadow-[0_6px_18px_-4px_rgba(225,29,36,0.45)] transition-all hover:scale-[1.02] active:scale-95 touch-manipulation whitespace-nowrap">
+                            <span>Explore<span class="hidden sm:inline"> Stays</span></span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                        </a>
+                        <!-- Mobile Menu Toggle -->
+                        <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle Menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-sand hover:bg-sand-dark text-pine border border-sand-dark transition-all active:scale-95 touch-manipulation">
+                            <i id="mobile-menu-icon" data-lucide="menu" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Slide-Down Drawer -->
+            <div id="mobile-nav-drawer" class="hidden lg:hidden bg-white border-t border-sand-dark px-4 pt-3 pb-5 space-y-4 shadow-lg">
+                <div>
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-charcoal-muted px-2 mb-2">Destinations</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <a href="#section-kasauli" onclick="closeMobileMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-sand hover:bg-brand-soft text-xs font-semibold text-pine hover:text-brand transition-colors">
+                            <span>Kasauli, HP</span>
+                            <span class="text-[11px] text-charcoal-muted">2</span>
+                        </a>
+                        <a href="#section-shimla" onclick="closeMobileMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-sand hover:bg-brand-soft text-xs font-semibold text-pine hover:text-brand transition-colors">
+                            <span>Shimla, HP</span>
+                            <span class="text-[11px] text-charcoal-muted">2</span>
+                        </a>
+                        <a href="#section-goa" onclick="closeMobileMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-sand hover:bg-brand-soft text-xs font-semibold text-pine hover:text-brand transition-colors">
+                            <span>Goa</span>
+                            <span class="text-[11px] text-charcoal-muted">2</span>
+                        </a>
+                        <a href="#section-mussoorie" onclick="closeMobileMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-sand hover:bg-brand-soft text-xs font-semibold text-pine hover:text-brand transition-colors">
+                            <span>Mussoorie</span>
+                            <span class="text-[11px] text-charcoal-muted">2</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-1 border-t border-sand-dark pt-3 text-xs font-semibold text-charcoal">
+                    <a href="#our-story" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-sand hover:text-brand transition-colors text-center">Our Story</a>
+                    <a href="#reviews" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-sand hover:text-brand transition-colors text-center">Reviews</a>
+                    <a href="#footer-contact" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-sand hover:text-brand transition-colors text-center">Contact Us</a>
+                </div>
+
+                <div class="pt-3 border-t border-sand-dark">
+                    <a href="https://www.instagram.com/homestay_daddy/" onclick="openInstagramProfile(event)" target="_blank" rel="noopener noreferrer" class="w-full min-h-[44px] inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-sand text-pine hover:text-brand text-xs sm:text-sm font-semibold border border-sand-dark transition-all active:scale-95 touch-manipulation">
+                        <svg class="w-4 h-4 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                        <span>Follow @homestay_daddy</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Showcase Section -->
+        <section class="relative bg-pine-dark text-white overflow-hidden">
+            <!-- Ambient Background Image & Layered Lighting -->
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1800&q=80" alt="Himalayan Pine Ridge View" class="w-full h-full object-cover opacity-35 scale-105">
+                <div class="absolute inset-0 bg-gradient-to-r from-pine-dark via-pine/90 to-pine-dark/70"></div>
+                <div class="absolute inset-0 hero-radial-glow"></div>
+            </div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-22 md:py-26 lg:py-32">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <div class="lg:col-span-8 space-y-5 sm:space-y-7">
+                        <div class="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md shadow-sm">
+                            <span class="w-2 h-2 rounded-full bg-brand animate-pulse shrink-0"></span>
+                            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.14em] text-sand">
+                                Redefining the Homestay Experience
+                            </span>
+                        </div>
+
+                        <h1 class="hero-title font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight text-white">
+                            Handpicked Mountain &amp; Coastal Retreats <span class="italic font-semibold text-sand/90">Across India.</span>
+                        </h1>
+
+                        <p class="text-sm sm:text-lg text-sand/85 leading-relaxed max-w-2xl">
+                            Discover curated private villas, heated-jacuzzi penthouses, and boutique stays across <strong class="text-white font-semibold">Kasauli</strong>, <strong class="text-white font-semibold">Shimla</strong>, <strong class="text-white font-semibold">Goa</strong>, and <strong class="text-white font-semibold">Mussoorie</strong>—managed with hotel-grade comfort and direct host support.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
+                            <a href="#properties" class="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand to-brand-dark hover:from-brand-dark hover:to-brand text-white font-semibold text-sm sm:text-base px-6 sm:px-7 py-3.5 sm:py-4 rounded-full shadow-[0_12px_28px_-6px_rgba(225,29,36,0.55)] transition-all hover:-translate-y-0.5 active:scale-95 touch-manipulation">
+                                <span>Browse Destination Portfolio</span>
+                                <i data-lucide="arrow-down" class="w-4 h-4 shrink-0"></i>
+                            </a>
+                            <a href="#our-story" class="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold text-sm sm:text-base px-6 sm:px-7 py-3.5 sm:py-4 rounded-full backdrop-blur-md transition-all active:scale-95 touch-manipulation">
+                                <span>Discover Our Story</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Elevated Glassmorphic Highlights Card -->
+                    <div class="lg:col-span-4">
+                        <div class="rounded-3xl bg-white/[0.07] border border-white/15 backdrop-blur-xl p-6 sm:p-7 space-y-5 shadow-2xl">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                                <div>
+                                    <span class="text-[10px] font-bold uppercase tracking-widest text-brand">Signature Collection</span>
+                                    <h2 class="font-serif text-xl font-bold text-white mt-0.5">4 Iconic Destinations</h2>
+                                </div>
+                                <div class="w-10 h-10 rounded-2xl bg-brand/20 border border-brand/30 text-brand flex items-center justify-center">
+                                    <i data-lucide="compass" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3.5">
+                                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                                    <span class="font-serif text-2xl font-bold text-white block">4.95★</span>
+                                    <span class="text-[11px] text-sand/75 mt-0.5 block">Guest Rating</span>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                                    <span class="font-serif text-2xl font-bold text-white block">50k+</span>
+                                    <span class="text-[11px] text-sand/75 mt-0.5 block">Happy Guests</span>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2.5 pt-1 text-xs text-sand/85">
+                                <div class="flex items-center gap-2.5">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand shrink-0"></i>
+                                    <span>Private Heated, Indoor &amp; Outdoor Jacuzzi Stays</span>
+                                </div>
+                                <div class="flex items-center gap-2.5">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand shrink-0"></i>
+                                    <span>Direct Host Booking · Zero Platform Markup</span>
+                                </div>
+                                <div class="flex items-center gap-2.5">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand shrink-0"></i>
+                                    <span>Dedicated Caretakers &amp; Verified Parking</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Portfolio Section -->
+        <section id="properties" class="py-14 sm:py-18 lg:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-brand">
+                            <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
+                            <span>Curated Portfolio</span>
+                        </span>
+                        <h2 class="font-serif text-2xl sm:text-4xl lg:text-[42px] font-bold text-pine mt-1.5 tracking-tight">
+                            Explore Our Destinations
+                        </h2>
+                        <p class="text-sm sm:text-base text-charcoal-muted mt-2 max-w-2xl">
+                            Swipe through our handpicked residences across Kasauli, Shimla, Goa, and Mussoorie—inspect room details and connect directly with our reservations team.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sticky Destination Filter Bar -->
+                <div class="sticky top-16 sm:top-20 z-30 -mx-4 px-4 sm:mx-0 sm:px-0 py-2.5 sm:py-3 mb-10 sm:mb-12 bg-white/90 backdrop-blur-xl border-y sm:border border-sand-dark sm:rounded-2xl sm:px-4 shadow-[0_8px_24px_-10px_rgba(19,26,22,0.1)]">
+                    <div class="flex items-center justify-between gap-3 overflow-x-auto no-scrollbar">
+                        <div id="destination-filter-tabs" class="flex items-center gap-2 shrink-0" role="tablist" aria-label="Filter by destination">
+                            <button onclick="filterDestinations('all')" data-destination="all" class="dest-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-pine text-white shadow-sm transition-all">
+                                All Destinations (8)
+                            </button>
+                            <button onclick="filterDestinations('kasauli')" data-destination="kasauli" class="dest-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-charcoal-muted border border-sand-dark hover:border-pine/30 transition-all">
+                                Kasauli, HP (2)
+                            </button>
+                            <button onclick="filterDestinations('shimla')" data-destination="shimla" class="dest-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-charcoal-muted border border-sand-dark hover:border-pine/30 transition-all">
+                                Shimla, HP (2)
+                            </button>
+                            <button onclick="filterDestinations('goa')" data-destination="goa" class="dest-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-charcoal-muted border border-sand-dark hover:border-pine/30 transition-all">
+                                Goa (2)
+                            </button>
+                            <button onclick="filterDestinations('mussoorie')" data-destination="mussoorie" class="dest-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-charcoal-muted border border-sand-dark hover:border-pine/30 transition-all">
+                                Mussoorie (2)
+                            </button>
+                        </div>
+                        <span id="total-listings-badge" class="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold text-pine bg-sand px-3.5 py-1.5 rounded-full border border-sand-dark shrink-0">
+                            8 Active Listings
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Four Dedicated Destination Sections Container -->
+                <div id="destinations-container" class="space-y-16 sm:space-y-20">
+                    <!-- Populated via script.js in exact order: Kasauli, HP -> Shimla, HP -> Goa -> Mussoorie -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Story Section -->
+        <section id="our-story" class="py-14 sm:py-20 lg:py-24 bg-pine text-sand relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="grid-story-split grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start">
+                    <!-- Left Column: Brand Narrative -->
+                    <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15">
+                            <span class="w-2 h-2 rounded-full bg-brand"></span>
+                            <span class="text-xs font-bold uppercase tracking-widest text-sand">Our Story</span>
+                        </div>
+
+                        <h2 class="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
+                            Where Dreams Come Alive &amp; Luxury Embraces Unparalleled Hospitality.
+                        </h2>
+
+                        <div class="space-y-4 text-sm sm:text-base text-sand/85 leading-relaxed">
+                            <p>
+                                Welcome to our illustrious journey where dreams come alive, and luxury embraces unparalleled hospitality. We are on a quest to forge the world's most adored and revered hospitality brand, intertwining our profound passion for architecture, design, culture, and technology with the art of hospitality in the enchanting realm of boutique vacation stays.
+                            </p>
+                            <p>
+                                With over <strong class="text-white">50,000 delighted patrons</strong>, a stunning collection of <strong class="text-white">150+ distinctive abodes</strong>, and an infinite treasury of cherished memories, we craft a visionary tapestry of indulgence, shaping the future of vacations.
+                            </p>
+                            <p>
+                                Step into a world where expectations are exceeded, and vacations unfold like the finest chapters of a fairytale. Our handcrafted hospitality serves as the gateway between your wildest aspirations and the resplendent reality of your dreams. Join us on this extraordinary expedition, unleash your imagination, embrace the allure of our offerings, and surrender to an experience that is nothing short of extraordinary.
+                            </p>
+                        </div>
+
+                        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-3.5">
+                            <a href="#properties" class="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark text-white font-semibold text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-lg transition-all active:scale-95 touch-manipulation">
+                                <span>Explore Our Abodes</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 shrink-0"></i>
+                            </a>
+                            <a href="#footer-contact" class="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-xs sm:text-sm px-6 py-3.5 rounded-full transition-all active:scale-95 touch-manipulation">
+                                <span>Contact Reservations</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Milestones & Hospitality Standards -->
+                    <div class="lg:col-span-5 space-y-4 sm:space-y-5">
+                        <div class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-4">
+                            <div class="p-5 sm:p-6 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                                <span class="font-serif text-3xl sm:text-4xl font-bold text-white block">50,000+</span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-brand mt-1.5 block">Delighted Patrons</span>
+                                <p class="text-xs text-sand/70 mt-2 leading-relaxed">
+                                    Travelers hosted across unforgettable mountain &amp; coastal stays.
+                                </p>
+                            </div>
+
+                            <div class="p-5 sm:p-6 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                                <span class="font-serif text-3xl sm:text-4xl font-bold text-white block">150+</span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-brand mt-1.5 block">Distinctive Abodes</span>
+                                <p class="text-xs text-sand/70 mt-2 leading-relaxed">
+                                    Curated residences blending architecture, culture &amp; comfort.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="p-6 rounded-3xl bg-white/5 border border-white/10 space-y-3">
+                            <div class="flex items-center gap-2.5 text-brand">
+                                <i data-lucide="compass" class="w-5 h-5"></i>
+                                <h3 class="font-serif text-lg font-bold text-white">Architecture &amp; Design</h3>
+                            </div>
+                            <p class="text-xs sm:text-sm text-sand/80 leading-relaxed">
+                                Thoughtfully curated mountain villas, heated-jacuzzi penthouses, and coastal homes designed for effortless relaxation.
+                            </p>
+                        </div>
+
+                        <div class="p-6 rounded-3xl bg-white/5 border border-white/10 space-y-3">
+                            <div class="flex items-center gap-2.5 text-brand">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                                <h3 class="font-serif text-lg font-bold text-white">For Discerning Guests</h3>
+                            </div>
+                            <p class="text-xs sm:text-sm text-sand/80 leading-relaxed">
+                                Setting an unyielding benchmark of handcrafted service where every getaway unfolds like the finest chapter of a fairytale.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guest Reviews & Testimonials Section -->
+        <section id="reviews" class="py-14 sm:py-20 lg:py-24 bg-sand border-t border-sand-dark">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-brand">
+                            <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
+                            <span>50,000+ Delighted Patrons</span>
+                        </span>
+                        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-pine mt-1.5 tracking-tight">
+                            Stories From Our Guests
+                        </h2>
+                        <p class="text-sm sm:text-base text-charcoal-muted mt-2 max-w-2xl">
+                            Hear from families, couples, and groups who experienced Homestay Daddy across the hills and coast.
+                        </p>
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sand-dark shadow-sm text-xs font-bold text-pine self-start md:self-auto">
+                        <i data-lucide="star" class="w-4 h-4 fill-brand text-brand"></i>
+                        <span>4.95 Average Guest Rating</span>
+                    </div>
+                </div>
+
+                <div class="grid-responsive-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+                    <!-- Review 1: Kasauli -->
+                    <article class="bg-white rounded-3xl p-6 border border-sand-dark luxury-card-shadow transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between space-y-5">
+                        <div class="space-y-3.5">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-1 text-brand">
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-brand"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-brand"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-brand"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-brand"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-brand"></i>
+                                </div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-soft text-brand">Kasauli, HP</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed italic">
+                                "Booked The Marcus for a quick weekend out of Chandigarh and honestly didn't feel like stepping out at all. The indoor heated jacuzzi was worth every penny, and the caretaker made sure hot dinner was served right on time."
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-sand-dark flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full bg-pine text-white font-serif font-bold text-sm flex items-center justify-center shrink-0">R</div>
+                            <div>
+                                <p class="text-xs font-bold text-pine">Rohan &amp; Meera Kapoor</p>
+                                <p class="text-[11px] text-charcoal-muted">Stayed at The Marcus 2BHK</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Review 2: Shimla -->
+                    <article class="bg-white rounded-3xl p-6 border border-sand-dark luxury-card-shadow transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between space-y-5">
+                        <div class="space-y-3.5">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-1 text-brand">
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-brand"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-brand"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-brand"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-brand"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-brand"></i>
+                                </div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-soft text-brand">Shimla, HP</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed italic">
+                                "We were 9 people including my parents so having the entire 5BHK on one floor made life so easy. Huge glass windows facing the hills, great home-style food from their kitchen, and we sat around the bonfire till midnight."
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-sand-dark flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full bg-pine text-white font-serif font-bold text-sm flex items-center justify-center shrink-0">A</div>
+                            <div>
+                                <p class="text-xs font-bold text-pine">Ananya Sharma</p>
+                                <p class="text-[11px] text-charcoal-muted">Stayed at The Orchard 5BHK</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Review 3: Goa -->
+                    <article class="bg-white rounded-3xl p-6 border border-sand-dark luxury-card-shadow transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between space-y-5">
+                        <div class="space-y-3.5">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-1 text-brand">
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-brand"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-brand"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-brand"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-brand"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-brand"></i>
+                                </div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-soft text-brand">Goa</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed italic">
+                                "Super clean 3BHK and barely a 7-8 min scooter ride to Baga. After coming back from the beach in the afternoon, chilling in the private jacuzzi and society pool with our group was the best part. Power backup worked smoothly too."
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-sand-dark flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full bg-pine text-white font-serif font-bold text-sm flex items-center justify-center shrink-0">V</div>
+                            <div>
+                                <p class="text-xs font-bold text-pine">Vikramaditya Nair</p>
+                                <p class="text-[11px] text-charcoal-muted">Stayed at SandCastle 3BHK</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Review 4: Mussoorie -->
+                    <article class="bg-white rounded-3xl p-6 border border-sand-dark luxury-card-shadow transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between space-y-5">
+                        <div class="space-y-3.5">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-1 text-brand">
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-brand"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-brand"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-brand"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-brand"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-brand"></i>
+                                </div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-soft text-brand">Mussoorie</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed italic">
+                                "Getting dedicated parking right on Mall Road near Ramada saved us so much hassle. We reached before 4 PM like the host suggested, parked the car for two days, and spent our evenings watching the Dehradun city lights from the glass deck."
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-sand-dark flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full bg-pine text-white font-serif font-bold text-sm flex items-center justify-center shrink-0">S</div>
+                            <div>
+                                <p class="text-xs font-bold text-pine">Siddharth Malhotra</p>
+                                <p class="text-[11px] text-charcoal-muted">Stayed at Azalea Home 3BHK</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer with Editorial Multi-Column Layout -->
+        <footer id="footer-contact" class="bg-pine-dark text-sand relative overflow-hidden border-t border-white/10">
+            <div class="absolute inset-0 hero-radial-glow opacity-50 pointer-events-none"></div>
+
+            <!-- Top Concierge Callout Banner -->
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16">
+                <div class="rounded-3xl bg-white/[0.04] border border-white/10 p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 backdrop-blur-md">
+                    <div class="space-y-2 max-w-2xl">
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-brand">
+                            <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
+                            <span>Direct Concierge &amp; Reservations</span>
+                        </span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white leading-snug">
+                            Planning your next mountain or coastal escape?
+                        </h2>
+                        <p class="text-xs sm:text-sm text-sand/75 leading-relaxed">
+                            Connect directly with our hospitality desk for instant availability, bespoke group stays, and zero platform markup.
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0 w-full lg:w-auto">
+                        <a href="https://wa.me/918437753264?text=Hi%20Homestay%20Daddy!%20I%27d%20like%20to%20inquire%20about%20a%20stay." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-lg transition-all active:scale-95 touch-manipulation">
+                            <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+                            <span>WhatsApp Concierge</span>
+                        </a>
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=Bookings@Homestaydaddy.com" onclick="openGmailCompose(event)" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white border border-white/15 font-semibold text-xs sm:text-sm px-6 py-3.5 rounded-full transition-all active:scale-95 touch-manipulation">
+                            <i data-lucide="mail" class="w-4 h-4 text-brand shrink-0"></i>
+                            <span>Email via Gmail</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main 4-Column Editorial Grid -->
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+                    <!-- Col 1: Brand Lockup & About (4 cols) -->
+                    <div class="lg:col-span-4 space-y-4">
+                        <a href="#" onclick="event.preventDefault(); window.location.reload();" class="inline-flex items-center gap-3 group cursor-pointer" aria-label="Refresh Homestay Daddy Home">
+                            <svg class="w-10 h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M60 12L16 48V116C16 118.209 17.7909 120 20 120H100C102.209 120 104 118.209 104 116V48L60 12Z" stroke="#E11D24" stroke-width="9" stroke-linejoin="round"/>
+                                <rect x="47" y="45" width="11" height="11" fill="#E11D24"/>
+                                <rect x="62" y="45" width="11" height="11" fill="#E11D24"/>
+                                <rect x="47" y="60" width="11" height="11" fill="#E11D24"/>
+                                <rect x="62" y="60" width="11" height="11" fill="#E11D24"/>
+                                <path d="M48 118V82" stroke="#E11D24" stroke-width="6.5" stroke-linecap="round"/>
+                                <path d="M72 118V82" stroke="#E11D24" stroke-width="6.5" stroke-linecap="round"/>
+                                <line x1="48" y1="96" x2="72" y2="96" stroke="#E11D24" stroke-width="4.5"/>
+                                <line x1="48" y1="104" x2="72" y2="104" stroke="#E11D24" stroke-width="4.5"/>
+                            </svg>
+                            <div class="flex flex-col">
+                                <span class="font-sans font-extrabold tracking-wide text-brand text-lg leading-none uppercase">
+                                    HOMESTAY DADDY
+                                </span>
+                                <span class="h-[2px] w-full bg-brand my-1.5 rounded-full"></span>
+                                <span class="font-sans font-bold tracking-[0.11em] text-brand text-[9px] leading-none uppercase">
+                                    REDEFINING THE HOMESTAY EXPERIENCE
+                                </span>
+                            </div>
+                        </a>
+
+                        <p class="text-xs sm:text-sm text-sand/70 leading-relaxed max-w-sm">
+                            Curated mountain villas, heated-jacuzzi penthouses, and coastal retreats crafted for families, couples, and discerning travelers across India.
+                        </p>
+
+                        <div class="pt-1">
+                            <a href="https://www.instagram.com/homestay_daddy/" onclick="openInstagramProfile(event)" target="_blank" rel="noopener noreferrer" class="min-h-[42px] inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 hover:bg-brand text-sand hover:text-white border border-white/10 text-xs font-semibold transition-all active:scale-95 touch-manipulation">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                                <span>@homestay_daddy</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Col 2: Destinations (2 cols) -->
+                    <div class="lg:col-span-2 space-y-3.5">
+                        <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-white">Destinations</h3>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-sand/75">
+                            <li><a href="#section-kasauli" onclick="filterDestinations('all')" class="hover:text-brand transition-colors">Kasauli, HP</a></li>
+                            <li><a href="#section-shimla" onclick="filterDestinations('all')" class="hover:text-brand transition-colors">Shimla, HP</a></li>
+                            <li><a href="#section-goa" onclick="filterDestinations('all')" class="hover:text-brand transition-colors">Goa</a></li>
+                            <li><a href="#section-mussoorie" onclick="filterDestinations('all')" class="hover:text-brand transition-colors">Mussoorie</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Col 3: Experience (2 cols) -->
+                    <div class="lg:col-span-2 space-y-3.5">
+                        <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-white">Experience</h3>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-sand/75">
+                            <li><a href="#properties" class="hover:text-brand transition-colors">Signature Portfolio</a></li>
+                            <li><a href="#our-story" class="hover:text-brand transition-colors">Our Story</a></li>
+                            <li><a href="#reviews" class="hover:text-brand transition-colors">Guest Stories</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Col 4: Reservations Desk (4 cols) -->
+                    <div class="lg:col-span-4 space-y-3.5">
+                        <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-white">Reservations Desk</h3>
+                        <div class="space-y-3 text-xs sm:text-sm">
+                            <a href="tel:+917986515142" class="flex items-center gap-3 p-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors active:scale-[0.99] touch-manipulation">
+                                <div class="w-9 h-9 rounded-xl bg-brand/20 text-brand flex items-center justify-center shrink-0">
+                                    <i data-lucide="phone" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] uppercase tracking-wider text-sand/60">Reservations Desk 1 · Tap to Call</span>
+                                    <span class="font-semibold text-white">+91 79865 15142</span>
+                                </div>
+                            </a>
+
+                            <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors">
+                                <a href="tel:+918437753264" class="flex items-center gap-3 min-w-0 flex-1 active:scale-[0.99] touch-manipulation">
+                                    <div class="w-9 h-9 rounded-xl bg-brand/20 text-brand flex items-center justify-center shrink-0">
+                                        <i data-lucide="phone-call" class="w-4 h-4"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <span class="block text-[10px] uppercase tracking-wider text-sand/60">Reservations Desk 2 · Tap to Call</span>
+                                        <span class="font-semibold text-white">+91 84377 53264</span>
+                                    </div>
+                                </a>
+                                <a href="https://wa.me/918437753264" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp with +91 84377 53264" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#16A34A]/20 hover:bg-[#16A34A] text-[#4ADE80] hover:text-white text-xs font-semibold transition-colors shrink-0 touch-manipulation">
+                                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                    <span>WhatsApp</span>
+                                </a>
+                            </div>
+
+                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=Bookings@Homestaydaddy.com" onclick="openGmailCompose(event)" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors active:scale-[0.99] touch-manipulation">
+                                <div class="w-9 h-9 rounded-xl bg-brand/20 text-brand flex items-center justify-center shrink-0">
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <span class="block text-[10px] uppercase tracking-wider text-sand/60">Direct Gmail</span>
+                                    <span class="font-semibold text-white truncate block">Bookings@Homestaydaddy.com</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Legal & Back-to-Top Bar -->
+                <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sand/60">
+                    <p>&copy; <span id="footer-year"></span> Homestay Daddy. All rights reserved.</p>
+                    <div class="flex flex-wrap items-center justify-center sm:justify-end gap-4 sm:gap-5">
+                        <span>Kasauli &bull; Shimla &bull; Goa &bull; Mussoorie</span>
+                        <button type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="min-h-[40px] px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 inline-flex items-center gap-1.5 text-sand hover:text-white font-semibold transition-all active:scale-95 touch-manipulation">
+                            <span>Back to top</span>
+                            <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Interactive Property Detail & Direct Inquiry Modal -->
+        <div id="property-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-6 bg-pine-dark/80 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true">
+            <div class="relative w-full max-w-5xl bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden sm:my-auto border border-sand-dark">
+                <!-- Modal Top Bar -->
+                <div class="flex items-center justify-between px-4 sm:px-7 py-3.5 sm:py-4 bg-sand border-b border-sand-dark gap-3">
+                    <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+                        <span id="modal-category-badge" class="px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-brand-soft text-brand shrink-0">
+                            Featured Stay
+                        </span>
+                        <span id="modal-location" class="text-xs sm:text-sm text-charcoal-muted truncate">
+                            Kasauli, Himachal Pradesh
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="closePropertyModal()" class="w-10 h-10 inline-flex items-center justify-center rounded-full hover:bg-sand-dark text-charcoal transition-all active:scale-95 touch-manipulation" aria-label="Close modal">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="max-h-[86vh] sm:max-h-[82vh] overflow-y-auto p-4 sm:p-8">
+                    <div class="modal-split-grid grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+                        <!-- Left Column: Gallery, Specs, Amenities & Rules -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <!-- Main Photo -->
+                            <div class="aspect-[16/10] rounded-2xl overflow-hidden bg-sand-dark border border-sand-dark">
+                                <img id="modal-main-image" src="" alt="Property View" class="w-full h-full object-cover">
+                            </div>
+
+                            <!-- Thumbnails Grid -->
+                            <div id="modal-thumbnails" class="grid grid-cols-4 gap-2 sm:gap-2.5">
+                                <!-- Rendered via script.js -->
+                            </div>
+
+                            <!-- Title & Specs -->
+                            <div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-pine">
+                                        Property Name
+                                    </h3>
+                                    <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sand border border-sand-dark text-xs font-bold text-pine shrink-0">
+                                        <i data-lucide="star" class="w-3.5 h-3.5 fill-brand text-brand"></i>
+                                        <span id="modal-rating">4.95</span>
+                                    </div>
+                                </div>
+                                <p id="modal-specs" class="text-xs sm:text-sm font-medium text-brand mt-1.5">
+                                    4 Guests • 2 Bedrooms • 2 Washrooms
+                                </p>
+                                <p id="modal-description" class="text-sm text-charcoal/85 leading-relaxed mt-3">
+                                    Description text.
+                                </p>
+                            </div>
+
+                            <!-- The Space & Comforts -->
+                            <div class="pt-4 border-t border-sand-dark">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-pine mb-3">
+                                    The Space &amp; Comforts
+                                </h4>
+                                <div id="modal-amenities" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-charcoal">
+                                    <!-- Rendered via script.js -->
+                                </div>
+                            </div>
+
+                            <!-- Guest Access -->
+                            <div id="modal-guest-access-box" class="p-4 rounded-2xl bg-sand border border-sand-dark">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-pine mb-1.5">
+                                    Guest Access
+                                </h4>
+                                <p id="modal-guest-access" class="text-xs sm:text-sm text-charcoal/85 leading-relaxed">
+                                    Entire 2 BHK apartment, Lobby/Reception Area, Lifts, staircase, and dedicated Parking.
+                                </p>
+                            </div>
+
+                            <!-- Important Notes & Location -->
+                            <div class="pt-4 border-t border-sand-dark">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-pine mb-2.5">
+                                    Important Notes &amp; Location
+                                </h4>
+                                <ul id="modal-rules" class="space-y-2 text-xs sm:text-sm text-charcoal-muted list-disc pl-4">
+                                    <!-- Rendered via script.js -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Direct Inquiry Form -->
+                        <div class="lg:col-span-5">
+                            <form id="inquiry-form" onsubmit="handleInquirySubmit(event)" class="lg:sticky lg:top-0 p-5 sm:p-6 rounded-3xl bg-sand border border-sand-dark space-y-4">
+                                <div class="flex items-center justify-between gap-2 border-b border-sand-dark pb-4">
+                                    <div>
+                                        <h4 class="font-serif text-xl sm:text-2xl font-bold text-pine">Request Availability</h4>
+                                        <p class="text-xs text-charcoal-muted mt-0.5">Direct host response with custom tariff</p>
+                                    </div>
+                                    <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white text-pine border border-sand-dark shrink-0">
+                                        Direct Inquiry
+                                    </span>
+                                </div>
+
+                                <!-- Guest Contact & Stay Details Form -->
+                                <div class="space-y-3">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label for="calc-name" class="block text-[11px] font-bold uppercase tracking-wider text-pine mb-1">
+                                                Guest Name <span class="text-brand">*</span>
+                                            </label>
+                                            <input type="text" id="calc-name" required placeholder="Full name" class="w-full px-3 py-2.5 text-base sm:text-sm bg-white border border-sand-dark rounded-xl focus:outline-none focus:border-brand">
+                                        </div>
+                                        <div>
+                                            <label for="calc-phone" class="block text-[11px] font-bold uppercase tracking-wider text-pine mb-1">
+                                                Phone Number <span class="text-brand">*</span>
+                                            </label>
+                                            <input type="tel" id="calc-phone" required placeholder="9876543210" class="w-full px-3 py-2.5 text-base sm:text-sm bg-white border border-sand-dark rounded-xl focus:outline-none focus:border-brand">
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                        <div class="sm:col-span-2">
+                                            <label for="calc-email" class="block text-[11px] font-bold uppercase tracking-wider text-pine mb-1">
+                                                Email Address <span class="text-brand">*</span>
+                                            </label>
+                                            <input type="email" id="calc-email" required placeholder="guest@example.com" class="w-full px-3 py-2.5 text-base sm:text-sm bg-white border border-sand-dark rounded-xl focus:outline-none focus:border-brand">
+                                        </div>
+                                        <div>
+                                            <label for="calc-guests" class="block text-[11px] font-bold uppercase tracking-wider text-pine mb-1">
+                                                Guests
+                                            </label>
+                                            <select id="calc-guests" class="w-full px-3 py-2.5 text-base sm:text-sm bg-white border border-sand-dark rounded-xl focus:outline-none focus:border-brand">
+                                                <option value="2">2 Guests</option>
+                                                <option value="3">3 Guests</option>
+                                                <option value="4" selected>4 Guests</option>
+                                                <option value="5">5 Guests</option>
+                                                <option value="6">6 Guests</option>
+                                                <option value="8">8+ Guests</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label for="calc-checkin" class="block text-[11px] font-bold uppercase tracking-wider text-pine mb-1">
+                                                Check-In <span class="text-brand">*</span>
+                                            </label>
+                                            <input type="date" id="calc-checkin" required onchange="updateStaySummary()" class="w-full px-3 py-2.5 text-base sm:text-sm bg-white border border-sand-dark rounded-xl focus:outline-none focus:border-brand">
+                                        </div>
+                                        <div>
+                                            <label for="calc-checkout" class="block text-[11px] font-bold uppercase tracking-wider text-pine mb-1">
+                                                Check-Out <span class="text-brand">*</span>
+                                            </label>
+                                            <input type="date" id="calc-checkout" required onchange="updateStaySummary()" class="w-full px-3 py-2.5 text-base sm:text-sm bg-white border border-sand-dark rounded-xl focus:outline-none focus:border-brand">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Stay Duration & Hospitality Summary -->
+                                <div class="p-4 rounded-2xl bg-white border border-sand-dark space-y-2 text-xs sm:text-sm">
+                                    <div class="flex justify-between text-charcoal-muted">
+                                        <span>Selected Duration</span>
+                                        <span id="calc-nights-label" class="font-semibold text-pine">2 Nights</span>
+                                    </div>
+                                    <div class="flex justify-between text-charcoal-muted">
+                                        <span>Housekeeping &amp; Caretaker Support</span>
+                                        <span class="font-medium text-pine">Included</span>
+                                    </div>
+                                    <div class="flex justify-between text-charcoal-muted">
+                                        <span>Booking Fee</span>
+                                        <span class="font-medium text-pine">Zero Platform Markup</span>
+                                    </div>
+                                </div>
+
+                                <!-- Inline Confirmation Banner -->
+                                <div id="inquiry-confirmation" class="hidden p-3.5 rounded-2xl bg-pine text-white text-xs space-y-1">
+                                    <div class="flex items-center gap-2 font-bold text-brand-soft">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-brand shrink-0"></i>
+                                        <span id="inquiry-confirmation-title">Inquiry Prepared!</span>
+                                    </div>
+                                    <p id="inquiry-confirmation-text" class="text-sand/90 leading-relaxed"></p>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="space-y-2.5 pt-1">
+                                    <button type="submit" class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark text-white font-semibold text-sm py-3.5 px-5 rounded-xl shadow-sm transition-all active:scale-[0.98] touch-manipulation">
+                                        <i data-lucide="mail" class="w-4 h-4 shrink-0"></i>
+                                        <span>Send Inquiry via Gmail</span>
+                                    </button>
+                                    <button type="button" onclick="sendDirectWhatsAppMessage()" class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-sm py-3.5 px-4 rounded-xl shadow-sm transition-all active:scale-[0.98] touch-manipulation">
+                                        <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+                                        <span>Send Direct Message</span>
+                                    </button>
+                                    <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pt-1 text-[11px] text-charcoal-muted">
+                                        <span>Call: <a href="tel:+917986515142" class="font-bold text-pine hover:text-brand underline decoration-sand-dark underline-offset-2">+91 79865 15142</a> / <a href="tel:+918437753264" class="font-bold text-pine hover:text-brand underline decoration-sand-dark underline-offset-2">+91 84377 53264</a></span>
+                                        <span>•</span>
+                                        <span>Direct Host Support</span>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- End #preview-shell -->
+
+    <!-- Main Application Script -->
+    <script src="script.js"></script>
+</body>
+</html>
